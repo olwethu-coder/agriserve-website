@@ -181,7 +181,7 @@
         </div>
     </nav>
 
-    <!-- Page Header (with orange line at bottom, matching hero on index) -->
+    <!-- Page Header -->
     <section class="page-header">
         <div class="container">
             <h1>COMPANY SERVICE OFFERINGS</h1>
@@ -189,7 +189,7 @@
         </div>
     </section>
 
-    <!-- ===== OUR CORE SERVICES – Full‑width white card with image slider ===== -->
+    <!-- OUR CORE SERVICES -->
     <div class="white-card-section">
         <div class="white-card">
             <div class="card-top-slider">
@@ -245,7 +245,7 @@
         </div>
     </div>
 
-    <!-- Dossiers Serviced (no card, original background) -->
+    <!-- Dossiers Serviced -->
     <section class="dossiers-container">
         <div class="container">
             <div class="section-title-wrapper">
@@ -269,7 +269,7 @@
         </div>
     </section>
 
-    <!-- ===== ENGAGEMENT MODELS – Full‑width white card with image slider ===== -->
+    <!-- ENGAGEMENT MODELS -->
     <div class="white-card-section">
         <div class="white-card">
             <div class="card-top-slider">
@@ -299,7 +299,6 @@
                         <h2>ENGAGEMENT MODELS</h2>
                     </div>
                     
-                    <!-- Retainer Contracts -->
                     <h3 style="margin: 60px 0 20px; color: var(--text-primary); text-align: center; font-size: 1.8rem;">1. RETAINER CONTRACTS</h3>
                     <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; color: var(--text-primary);">Ideal for clients who require ongoing regulatory support and strategic guidance. Fixed monthly fee with priority access to our expertise.</p>
                     
@@ -346,7 +345,6 @@
                         </div>
                     </div>
 
-                    <!-- AD HOC SERVICES -->
                     <div style="margin-top: 80px;">
                         <h3 style="margin: 40px 0 20px; color: var(--text-primary); text-align: center; font-size: 1.8rem;">2. AD HOC PROJECT-BASED BILLING</h3>
                         <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; color: var(--text-primary);">For clients who need regulatory support on a case-by-case basis. Flexible engagement with transparent pricing.</p>
@@ -373,7 +371,6 @@
                         </div>
                     </div>
 
-                    <!-- Important Note -->
                     <div style="background: var(--bg-section-light); padding: 30px; border-radius: 15px; margin-top: 60px; text-align: center; border-left: 4px solid #C55A11;">
                         <p style="font-size: 1.1rem; color: var(--text-primary);"><strong>Note:</strong> Our minimum retainer fee starts at R40,000 irrespective of the desired Tier. Ad hoc Billing will be subject to the scoping of required services.</p>
                         <p style="margin-top: 15px; color: var(--text-primary);">Our team will provide a detailed project proposal outlining scope, timelines, and costs before commencing any work, ensuring full transparency in pricing.</p>
@@ -383,7 +380,7 @@
         </div>
     </div>
 
-    <!-- Countries Serviced (dark background section, unchanged) -->
+    <!-- Countries Serviced -->
     <section class="authorities" style="background: #093400; color: white;">
         <div class="container">
             <div class="section-title-wrapper">
@@ -449,7 +446,6 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
         <div class="container">
             <p>&copy; 2026 AgriServe Consulting. All rights reserved.</p>
@@ -458,17 +454,16 @@
         </div>
     </footer>
 
-    <!-- Theme Toggle & Back to Top -->
     <div class="theme-toggle">
         <button class="theme-toggle-btn" id="themeToggle">
             <span class="toggle-icon" id="themeIcon">🌙</span>
         </button>
     </div>
+
     <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
 
     <script src="script.js"></script>
     <script>
-        // Save form data to localStorage for thank you page display
         const contactForm = document.getElementById('contactForm');
         if (contactForm) {
             contactForm.addEventListener('submit', function(e) {
@@ -478,12 +473,25 @@
                     company: document.getElementById('formCompany')?.value || '',
                     service: document.getElementById('formService')?.value || '',
                     message: document.getElementById('formMessage')?.value || '',
-                    timestamp: new Date().toLocaleString('en-ZA', {
-                        dateStyle: 'full',
-                        timeStyle: 'medium'
-                    })
+                    timestamp: new Date().toLocaleString('en-ZA', { dateStyle: 'full', timeStyle: 'medium' })
                 };
                 localStorage.setItem('submittedFormData', JSON.stringify(formData));
+
+                // ---- NEW: Send auto-reply via Google Apps Script ----
+                const autoReplyData = {
+                    name: formData.name,
+                    email: formData.email,
+                    company: formData.company,
+                    service: formData.service,
+                    message: formData.message
+                };
+                fetch('https://script.google.com/macros/s/AKfycbwm_MTK21V_2CDpcB8fOlnZgNERqse0TDb16aamPLhi-a5I4EDVzyMmfcc1i8ETkUrJdA/exec', {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams(autoReplyData)
+                }).catch(err => console.log('Auto-reply error:', err));
+                // ------------------------------------------------
             });
         }
     </script>

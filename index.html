@@ -228,7 +228,7 @@
         </div>
     </section>
 
-    <!-- ========== MEMBERSHIP Section (with CropLife logo) ========== -->
+    <!-- MEMBERSHIP Section -->
     <div class="white-card-section">
         <div class="white-card">
             <div class="card-top-slider">
@@ -257,12 +257,9 @@
                     <div class="section-title-wrapper">
                         <h2>MEMBERSHIP</h2>
                     </div>
-
-                    <!-- CropLife logo added here -->
                     <div class="croplife-logo-container">
                         <img src="images/croplife-logo.png" alt="CropLife South Africa" class="croplife-logo">
                     </div>
-
                     <div class="about-style-grid">
                         <div class="about-style-card">
                             <div class="card-icon">🇿🇦</div>
@@ -314,15 +311,11 @@
                     <div class="section-title-wrapper">
                         <h2>COMPANY SERVICE OFFERINGS</h2>
                     </div>
-
-                    <!-- Summary box -->
                     <div class="services-summary">
                         <h3>Expert Regulatory & Compliance Services</h3>
                         <p>AgriServe Consulting provides specialized regulatory advisory, dossier compilation, trial management, label & SDS compilation, and regulatory policy training to the South African Plant Science Industry. Our tailored solutions ensure your business navigates the complex regulatory landscape with confidence and efficiency.</p>
                         <a href="services.html" class="btn btn-primary">View Our Core Services →</a>
                     </div>
-
-                    <!-- Service cards grid -->
                     <div class="about-style-grid" id="services-grid">
                         <div class="about-style-card service-card">
                             <div class="card-icon">📋</div>
@@ -335,7 +328,6 @@
                             </div>
                             <button class="read-more-btn" onclick="toggleReadMore(this)">Read more</button>
                         </div>
-
                         <div class="about-style-card service-card">
                             <div class="card-icon">📚</div>
                             <h3>Dossier Compilation for registration</h3>
@@ -347,7 +339,6 @@
                             </div>
                             <button class="read-more-btn" onclick="toggleReadMore(this)">Read more</button>
                         </div>
-
                         <div class="about-style-card service-card">
                             <div class="card-icon">🌾</div>
                             <h3>Trial Management</h3>
@@ -359,7 +350,6 @@
                             </div>
                             <button class="read-more-btn" onclick="toggleReadMore(this)">Read more</button>
                         </div>
-
                         <div class="about-style-card service-card">
                             <div class="card-icon">🏷️</div>
                             <h3>Product label & SDS Compilation</h3>
@@ -371,7 +361,6 @@
                             </div>
                             <button class="read-more-btn" onclick="toggleReadMore(this)">Read more</button>
                         </div>
-
                         <div class="about-style-card service-card">
                             <div class="card-icon">🎓</div>
                             <h3>Regulatory Policy Training</h3>
@@ -563,7 +552,6 @@
                         <h2>COUNTRIES SERVICED</h2>
                     </div>
                     <p style="text-align: center; margin-bottom: 40px;">Providing regulatory support across Africa</p>
-                    
                     <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 50px;">
                         <div class="about-style-card country-card" style="flex: 0 1 300px; text-align: center;">
                             <div class="card-icon">🇿🇦</div>
@@ -576,7 +564,6 @@
                             <p>Eswatini, Namibia, Botswana, Zimbabwe, Mali, Malawi, Uganda, Kenya</p>
                         </div>
                     </div>
-
                     <div class="flag-container">
                         <div class="flag-track">
                             <div class="flag-item">
@@ -740,10 +727,14 @@
             }
         }
 
-        // Contact form data saving
+        // ========== FIXED FORM SUBMISSION WITH localStorage SAVE ==========
         const contactForm = document.getElementById('contactForm');
         if (contactForm) {
             contactForm.addEventListener('submit', function(e) {
+                // Prevent default form submission so we can save data first
+                e.preventDefault();
+
+                // Collect form data
                 const formData = {
                     name: document.getElementById('formName')?.value || '',
                     email: document.getElementById('formEmail')?.value || '',
@@ -752,7 +743,41 @@
                     message: document.getElementById('formMessage')?.value || '',
                     timestamp: new Date().toLocaleString('en-ZA', { dateStyle: 'full', timeStyle: 'medium' })
                 };
+
+                // Save to localStorage immediately
                 localStorage.setItem('submittedFormData', JSON.stringify(formData));
+
+                // Send auto-reply to Google Apps Script (silent)
+                const autoReplyData = {
+                    name: formData.name,
+                    email: formData.email,
+                    company: formData.company,
+                    service: formData.service,
+                    message: formData.message
+                };
+                fetch('https://script.google.com/macros/s/AKfycbwm_MTK21V_2CDpcB8fOlnZgNERqse0TDb16aamPLhi-a5I4EDVzyMmfcc1i8ETkUrJdA/exec', {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams(autoReplyData)
+                }).catch(err => console.log('Auto-reply error:', err));
+
+                // Now submit the form to FormSubmit using fetch (so we can control redirect)
+                const formAction = contactForm.action;
+                const formMethod = contactForm.method;
+                const formBody = new FormData(contactForm);
+                
+                fetch(formAction, {
+                    method: formMethod,
+                    body: formBody
+                }).then(() => {
+                    // After successful submission, redirect to thank you page
+                    window.location.href = 'https://olwethu-coder.github.io/agriserve-website/thankyou.html';
+                }).catch(error => {
+                    console.error('FormSubmit error:', error);
+                    // Even if error, still redirect to thank you page (data already saved)
+                    window.location.href = 'https://olwethu-coder.github.io/agriserve-website/thankyou.html';
+                });
             });
         }
 
