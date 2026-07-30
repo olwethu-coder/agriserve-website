@@ -191,7 +191,7 @@
         </div>
     </section>
 
-    <!-- About Us Section -->
+    <!-- ======== ABOUT US SECTION – ANIMATED SLIDER ======== -->
     <section class="about">
         <div class="container">
             <div class="section-title-wrapper">
@@ -727,14 +727,12 @@
             }
         }
 
-        // ========== FIXED FORM SUBMISSION WITH localStorage SAVE ==========
+        // ===== FIXED FORM SUBMISSION WITH localStorage SAVE =====
         const contactForm = document.getElementById('contactForm');
         if (contactForm) {
             contactForm.addEventListener('submit', function(e) {
-                // Prevent default form submission so we can save data first
                 e.preventDefault();
 
-                // Collect form data
                 const formData = {
                     name: document.getElementById('formName')?.value || '',
                     email: document.getElementById('formEmail')?.value || '',
@@ -744,10 +742,9 @@
                     timestamp: new Date().toLocaleString('en-ZA', { dateStyle: 'full', timeStyle: 'medium' })
                 };
 
-                // Save to localStorage immediately
                 localStorage.setItem('submittedFormData', JSON.stringify(formData));
 
-                // Send auto-reply to Google Apps Script (silent)
+                // Auto-reply via Google Apps Script
                 const autoReplyData = {
                     name: formData.name,
                     email: formData.email,
@@ -762,7 +759,7 @@
                     body: new URLSearchParams(autoReplyData)
                 }).catch(err => console.log('Auto-reply error:', err));
 
-                // Now submit the form to FormSubmit using fetch (so we can control redirect)
+                // Submit to FormSubmit using fetch
                 const formAction = contactForm.action;
                 const formMethod = contactForm.method;
                 const formBody = new FormData(contactForm);
@@ -771,11 +768,9 @@
                     method: formMethod,
                     body: formBody
                 }).then(() => {
-                    // After successful submission, redirect to thank you page
                     window.location.href = 'https://olwethu-coder.github.io/agriserve-website/thankyou.html';
                 }).catch(error => {
                     console.error('FormSubmit error:', error);
-                    // Even if error, still redirect to thank you page (data already saved)
                     window.location.href = 'https://olwethu-coder.github.io/agriserve-website/thankyou.html';
                 });
             });
