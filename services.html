@@ -83,11 +83,6 @@
             margin-right: 10px;
         }
         
-        .dossiers-container {
-            background: #F3DECF;
-            padding: 60px 0;
-        }
-        
         .dossiers-list {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -181,41 +176,49 @@
         </div>
     </nav>
 
-    <!-- Page Header -->
-    <section class="page-header">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-slider-container">
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Agricultural research" loading="lazy">
+            </div>
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Crop fields" loading="lazy">
+            </div>
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Farm landscape" loading="lazy">
+            </div>
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Plant seedlings" loading="lazy">
+            </div>
+            <div class="hero-slide">
+                <img src="images/sunset-crop-spraying.jpg" alt="Sunset crop spraying" loading="lazy">
+            </div>
+            <div class="hero-slide">
+                <img src="images/tractor-plowing-field.jpg" alt="Tractor plowing field" loading="lazy">
+            </div>
+        </div>
         <div class="container">
-            <h1>COMPANY SERVICE OFFERINGS</h1>
-            <p>Expert regulatory advisory and support for the South African Plant Science Industry</p>
+            <div class="hero-content">
+                <h1>COMPANY SERVICE OFFERINGS</h1>
+                <div class="typing-wrapper">
+                    <p>Expert regulatory advisory and support for the South African Plant Science Industry</p>
+                </div>
+                <div class="button-wrapper">
+                    <a href="#services-section" class="btn btn-secondary">Our Services</a>
+                    <a href="#contact" class="btn btn-secondary">Request Consultation</a>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- OUR CORE SERVICES -->
-    <div class="white-card-section">
+    <div class="white-card-section" id="services-section" style="margin-top: 20px;">
         <div class="white-card">
-            <div class="card-top-slider">
-                <div class="header-slider-container">
-                    <div class="header-slide">
-                        <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Agricultural research" loading="lazy">
-                    </div>
-                    <div class="header-slide">
-                        <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Crop fields" loading="lazy">
-                    </div>
-                    <div class="header-slide">
-                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Farm landscape" loading="lazy">
-                    </div>
-                    <div class="header-slide">
-                        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Plant seedlings" loading="lazy">
-                    </div>
-                </div>
-            </div>
-            <div class="card-logo-center">
-                <div class="card-logo-wrapper">
-                    <img src="logo.png" alt="AgriServe Logo" class="card-logo">
-                </div>
-            </div>
             <div class="card-text-content">
-                <div class="container">
+                <div class="container" style="padding-top: 60px;">
                     <div class="section-title-wrapper">
+                        <img src="logo.png" alt="AgriServe Logo" class="section-logo">
                         <h2>OUR CORE SERVICES</h2>
                     </div>
                     <div class="about-style-grid">
@@ -246,28 +249,53 @@
     </div>
 
     <!-- Dossiers Serviced -->
-    <section class="dossiers-container">
-        <div class="container">
-            <div class="section-title-wrapper">
-                <h2 style="color: #093400;">DOSSIERS SERVICED</h2>
+    <div class="white-card-section">
+        <div class="white-card">
+            <div class="card-top-slider">
+                <div class="header-slider-container">
+                    <div class="header-slide">
+                        <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Agricultural research" loading="lazy">
+                    </div>
+                    <div class="header-slide">
+                        <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Crop fields" loading="lazy">
+                    </div>
+                    <div class="header-slide">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Farm landscape" loading="lazy">
+                    </div>
+                    <div class="header-slide">
+                        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Plant seedlings" loading="lazy">
+                    </div>
+                </div>
             </div>
-            <ul class="dossiers-list">
-                <li>New Registration - Agric and Household</li>
-                <li>Label Extension - Crop Product</li>
-                <li>Label Extension submissions - public health/household product</li>
-                <li>Re-instatement (both crop + household)</li>
-                <li>Daughter and Parallel registration (both)</li>
-                <li>Minor label changes / minor additions like pack sizes etc.</li>
-                <li>Renewals</li>
-                <li>GHS - SDS</li>
-                <li>GHS - Label</li>
-                <li>GHS - Classification + Rationale</li>
-                <li>GHS - APPLICATION FORM, LIST I + LIST III</li>
-                <li>Import Permit</li>
-                <li>GHS TOTAL SERVICES (INC. services)</li>
-            </ul>
+            <div class="card-logo-center">
+                <div class="card-logo-wrapper">
+                    <img src="logo.png" alt="AgriServe Logo" class="card-logo">
+                </div>
+            </div>
+            <div class="card-text-content">
+                <div class="container">
+                    <div class="section-title-wrapper">
+                        <h2>DOSSIERS SERVICED</h2>
+                    </div>
+                    <ul class="dossiers-list">
+                        <li>New Registration - Agric and Household</li>
+                        <li>Label Extension - Crop Product</li>
+                        <li>Label Extension submissions - public health/household product</li>
+                        <li>Re-instatement (both crop + household)</li>
+                        <li>Daughter and Parallel registration (both)</li>
+                        <li>Minor label changes / minor additions like pack sizes etc.</li>
+                        <li>Renewals</li>
+                        <li>GHS - SDS</li>
+                        <li>GHS - Label</li>
+                        <li>GHS - Classification + Rationale</li>
+                        <li>GHS - APPLICATION FORM, LIST I + LIST III</li>
+                        <li>Import Permit</li>
+                        <li>GHS TOTAL SERVICES (INC. services)</li>
+                    </ul>
+                </div>
+            </div>
         </div>
-    </section>
+    </div>
 
     <!-- ENGAGEMENT MODELS -->
     <div class="white-card-section">
