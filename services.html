@@ -17,6 +17,8 @@
             height: 100%;
             position: relative;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
         
         .pricing-card::before {
@@ -68,6 +70,7 @@
             list-style: none;
             margin: 25px 0;
             text-align: left;
+            flex: 1;
         }
         
         .features li {
@@ -81,6 +84,23 @@
             color: #8DC63F;
             font-weight: bold;
             margin-right: 10px;
+        }
+
+        /* Keep Enquire Now buttons aligned at the bottom of each pricing card */
+        .pricing-card .btn {
+            margin-top: auto;
+            align-self: center;
+        }
+
+        /* Dark green buttons with white text */
+        .btn-dark-green {
+            background: #093400 !important;
+            color: #ffffff !important;
+            animation: none !important;
+        }
+        .btn-dark-green:hover {
+            background: #0d4a00 !important;
+            color: #ffffff !important;
         }
         
         .dossiers-list {
@@ -109,6 +129,41 @@
         .dossiers-list li:before {
             content: "📄";
             margin-right: 10px;
+        }
+
+        /* File upload styling */
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: var(--bg-primary);
+            border: 2px dashed var(--border-light);
+            border-radius: 5px;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .file-upload-label:hover {
+            border-color: #C55A11;
+            color: #C55A11;
+        }
+        .file-upload-icon {
+            font-size: 1.2rem;
+        }
+        .file-input {
+            display: none;
+        }
+        .file-hint {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 4px;
         }
         
         @media (max-width: 768px) {
@@ -164,7 +219,7 @@
                     <img src="Screenshot 2026-03-10 100855.png" alt="AgriServe Consulting Logo">
                 </div>
                 <div class="logo-condensed">
-                    <span class="logo-text">AgriServe</span>
+                    <span class="logo-text" style="color: #ffffff; -webkit-text-fill-color: #ffffff; background: none;">AgriServe CONSULTING</span>
                 </div>
             </div>
             <ul class="nav-links">
@@ -225,7 +280,7 @@
                         <div class="about-style-card">
                             <div class="card-icon">📋</div>
                             <h3>Product Registration</h3>
-                            <p>Complete management of new registrations, label extensions, re-instatements, and parallel registrations for agricultural remedies and household products.</p>
+                            <p>Complete management of new registrations, label extensions, re-instatements, renewals, and daughter and parallel registrations for agricultural remedies and household products.</p>
                         </div>
                         <div class="about-style-card">
                             <div class="card-icon">🏷️</div>
@@ -238,7 +293,7 @@
                             <p>Customized training programs designed to educate your team on the latest regulatory policies and compliance requirements.</p>
                         </div>
                         <div class="about-style-card">
-                            <div class="card-icon">⚖️</div>
+                            <div class="card-icon">🧪</div>
                             <h3>GHS Compliance</h3>
                             <p>Full GHS services including SDS, labels, classification, rationales, and application forms (LIST I & LIST III).</p>
                         </div>
@@ -282,9 +337,9 @@
                         <li>Label Extension - Crop Product</li>
                         <li>Label Extension submissions - public health/household product</li>
                         <li>Re-instatement (both crop + household)</li>
+                        <li>Renewals</li>
                         <li>Daughter and Parallel registration (both)</li>
                         <li>Minor label changes / minor additions like pack sizes etc.</li>
-                        <li>Renewals</li>
                         <li>GHS - SDS</li>
                         <li>GHS - Label</li>
                         <li>GHS - Classification + Rationale</li>
@@ -341,7 +396,7 @@
                                 <li>Email support</li>
                                 <li>Basic regulatory oversight</li>
                             </ul>
-                            <a href="index.html#contact" class="btn btn-primary">Enquire Now</a>
+                            <a href="index.html#contact" class="btn btn-primary btn-dark-green">Enquire Now</a>
                         </div>
 
                         <div class="pricing-card featured">
@@ -355,7 +410,7 @@
                                 <li>Priority response</li>
                                 <li>Dedicated consultant</li>
                             </ul>
-                            <a href="index.html#contact" class="btn btn-primary">Enquire Now</a>
+                            <a href="index.html#contact" class="btn btn-primary btn-dark-green">Enquire Now</a>
                         </div>
 
                         <div class="pricing-card">
@@ -367,9 +422,9 @@
                                 <li>Real-time compliance monitoring</li>
                                 <li>Strategic regulatory planning</li>
                                 <li>Representation in regulatory discussions</li>
-                                <li>24/7 priority support</li>
+                                <li>Priority support</li>
                             </ul>
-                            <a href="index.html#contact" class="btn btn-primary">Enquire Now</a>
+                            <a href="index.html#contact" class="btn btn-primary btn-dark-green">Enquire Now</a>
                         </div>
                     </div>
 
@@ -381,7 +436,7 @@
                             <div class="about-style-card ad-hoc-card">
                                 <div class="card-icon">⏱️</div>
                                 <h4>Hourly Rate</h4>
-                                <p class="price">R1,500 <small>/hour</small></p>
+                                <p class="price">R1 950.00 <small>/hour</small></p>
                                 <p>For consultations, quick advisory services, and specific regulatory questions</p>
                             </div>
                             <div class="about-style-card ad-hoc-card">
@@ -400,7 +455,7 @@
                     </div>
 
                     <div style="background: var(--bg-section-light); padding: 30px; border-radius: 15px; margin-top: 60px; text-align: center; border-left: 4px solid #C55A11;">
-                        <p style="font-size: 1.1rem; color: var(--text-primary);"><strong>Note:</strong> Our minimum retainer fee starts at R40,000 irrespective of the desired Tier. Ad hoc Billing will be subject to the scoping of required services.</p>
+                        <p style="font-size: 1.1rem; color: var(--text-primary);"><strong>Note:</strong> Our retainer packages are customizable irrespective of the desired Tier. Ad hoc billing will be subject to the scoping of required services.</p>
                         <p style="margin-top: 15px; color: var(--text-primary);">Our team will provide a detailed project proposal outlining scope, timelines, and costs before commencing any work, ensuring full transparency in pricing.</p>
                     </div>
                 </div>
@@ -408,67 +463,193 @@
         </div>
     </div>
 
-    <!-- Countries Serviced -->
-    <section class="authorities" style="background: #093400; color: white;">
-        <div class="container">
-            <div class="section-title-wrapper">
-                <h2 style="color: white;">COUNTRIES SERVICED</h2>
+    <!-- COUNTRIES SERVICED Section -->
+    <div class="white-card-section">
+        <div class="white-card">
+            <div class="card-top-slider">
+                <div class="header-slider-container">
+                    <div class="header-slide">
+                        <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="African landscape" loading="lazy">
+                    </div>
+                    <div class="header-slide">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Savanna" loading="lazy">
+                    </div>
+                    <div class="header-slide">
+                        <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="African agriculture" loading="lazy">
+                    </div>
+                    <div class="header-slide">
+                        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Plant growth" loading="lazy">
+                    </div>
+                </div>
             </div>
-            <div class="authorities-grid">
-                <div class="authority-item" style="background: rgba(255,255,255,0.1); color: white;">South Africa</div>
-                <div class="authority-item" style="background: rgba(255,255,255,0.1); color: white;">SADC Region</div>
+            <div class="card-logo-center">
+                <div class="card-logo-wrapper">
+                    <img src="logo.png" alt="AgriServe Logo" class="card-logo">
+                </div>
             </div>
-            <p style="text-align: center; margin-top: 30px;">Regulatory support across all SADC member states</p>
+            <div class="card-text-content">
+                <div class="container">
+                    <div class="section-title-wrapper">
+                        <h2>COUNTRIES SERVICED</h2>
+                    </div>
+                    <p style="text-align: center; margin-bottom: 40px;">Providing regulatory support across Africa</p>
+                    <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 50px;">
+                        <div class="about-style-card country-card" style="flex: 0 1 300px; text-align: center;">
+                            <div class="card-icon">🇿🇦</div>
+                            <h3>South Africa</h3>
+                            <p>Headquarters and primary service region</p>
+                        </div>
+                        <div class="about-style-card country-card" style="flex: 0 1 300px; text-align: center;">
+                            <div class="card-icon">🌍</div>
+                            <h3>Other African Countries</h3>
+                            <p>Eswatini, Namibia, Botswana, Zimbabwe, Mali, Malawi, Uganda, Kenya</p>
+                        </div>
+                    </div>
+                    <div class="flag-container">
+                        <div class="flag-track">
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/za.png" alt="South Africa Flag" class="flag" loading="lazy">
+                                <span class="country-name">South Africa</span>
+                            </div>
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/sz.png" alt="Eswatini Flag" class="flag" loading="lazy">
+                                <span class="country-name">Eswatini</span>
+                            </div>
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/na.png" alt="Namibia Flag" class="flag" loading="lazy">
+                                <span class="country-name">Namibia</span>
+                            </div>
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/bw.png" alt="Botswana Flag" class="flag" loading="lazy">
+                                <span class="country-name">Botswana</span>
+                            </div>
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/zw.png" alt="Zimbabwe Flag" class="flag" loading="lazy">
+                                <span class="country-name">Zimbabwe</span>
+                            </div>
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/ml.png" alt="Mali Flag" class="flag" loading="lazy">
+                                <span class="country-name">Mali</span>
+                            </div>
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/mw.png" alt="Malawi Flag" class="flag" loading="lazy">
+                                <span class="country-name">Malawi</span>
+                            </div>
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/ug.png" alt="Uganda Flag" class="flag" loading="lazy">
+                                <span class="country-name">Uganda</span>
+                            </div>
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/ke.png" alt="Kenya Flag" class="flag" loading="lazy">
+                                <span class="country-name">Kenya</span>
+                            </div>
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/za.png" alt="South Africa Flag" class="flag" loading="lazy">
+                                <span class="country-name">South Africa</span>
+                            </div>
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/sz.png" alt="Eswatini Flag" class="flag" loading="lazy">
+                                <span class="country-name">Eswatini</span>
+                            </div>
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/na.png" alt="Namibia Flag" class="flag" loading="lazy">
+                                <span class="country-name">Namibia</span>
+                            </div>
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/bw.png" alt="Botswana Flag" class="flag" loading="lazy">
+                                <span class="country-name">Botswana</span>
+                            </div>
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/zw.png" alt="Zimbabwe Flag" class="flag" loading="lazy">
+                                <span class="country-name">Zimbabwe</span>
+                            </div>
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/ml.png" alt="Mali Flag" class="flag" loading="lazy">
+                                <span class="country-name">Mali</span>
+                            </div>
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/mw.png" alt="Malawi Flag" class="flag" loading="lazy">
+                                <span class="country-name">Malawi</span>
+                            </div>
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/ug.png" alt="Uganda Flag" class="flag" loading="lazy">
+                                <span class="country-name">Uganda</span>
+                            </div>
+                            <div class="flag-item">
+                                <img src="https://flagcdn.com/w320/ke.png" alt="Kenya Flag" class="flag" loading="lazy">
+                                <span class="country-name">Kenya</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-    </section>
+    </div>
 
     <!-- Contact Section -->
     <section class="contact-section" id="contact">
         <div class="container">
             <div class="section-title-wrapper">
-                <h2>REQUEST A CONSULTATION</h2>
+                <img src="logo.png" alt="AgriServe Logo" class="section-logo">
+                <h2>CONTACT AGRISERVE CONSULTING</h2>
             </div>
             <div class="contact-wrapper">
                 <div class="contact-info">
-                    <h3>Let's Discuss Your Needs</h3>
+                    <h3>Get In Touch</h3>
                     <p><strong>Email:</strong> info@agri-serve.co.za</p>
                     <p><strong>Location:</strong> Pretoria, Gauteng, South Africa</p>
-                    <p><strong>Minimum retainer:</strong> R40,000/month</p>
-                    <p><strong>Response time:</strong> Within 24 hours</p>
-                    <p><strong>Founded:</strong> 2021</p>
+                    <p><strong>Business Hours:</strong> Mon-Fri, 9:00 - 17:00</p>
+                    <p><strong>Download:</strong> <a href="AgriServe Business Profile.pdf" download class="download-link">Business Profile (PDF)</a></p>
                 </div>
-                <form class="contact-form" id="contactForm" action="https://formsubmit.co/info@agri-serve.co.za" method="POST">
+                <form class="contact-form" id="contactForm" action="https://formsubmit.co/info@agri-serve.co.za" method="POST" enctype="multipart/form-data">
                     <input type="hidden" name="_captcha" value="false">
                     <input type="hidden" name="_next" value="https://olwethu-coder.github.io/agriserve-website/thankyou.html">
-                    <input type="hidden" name="_subject" value="New Consultation Request from AgriServe Website">
+                    <input type="hidden" name="_subject" value="New Inquiry from AgriServe Website">
                     <input type="hidden" name="_autoresponse" value="Good day,\n\nThis email serves to confirm receipt of your business inquiry. A member of our team will be in contact with you within the next 24 hours to arrange a time to discuss the requested services.\n\nKind Regards\nAGRISERVE CONSULTING TEAM\nEmail: info@agri-serve.co.za\nAddress: Pretoria | Gauteng\nWebsite: www.agri-serve.co.za\n\nAgriServe\nCONSULTING">
-                    
+
                     <div class="form-group">
-                        <input type="text" name="name" id="formName" placeholder="Full Name" required>
+                        <input type="text" name="name" id="formName" placeholder="Your Name" required>
                     </div>
                     <div class="form-group">
                         <input type="email" name="email" id="formEmail" placeholder="Email Address" required>
                     </div>
                     <div class="form-group">
-                        <input type="text" name="company" id="formCompany" placeholder="Company">
+                        <input type="text" name="company" id="formCompany" placeholder="Company Name">
+                    </div>
+                    <div class="form-group">
+                        <select name="engagement" id="formEngagement" required>
+                            <option value="">Select Engagement Type</option>
+                            <option>Ad Hoc Project</option>
+                            <option>Retainer Contract</option>
+                        </select>
                     </div>
                     <div class="form-group">
                         <select name="service" id="formService">
                             <option>Select Service Interest</option>
-                            <option>Tier I Retainer (R40,000/month)</option>
-                            <option>Tier II Retainer (R55,000/month)</option>
-                            <option>Tier III Retainer (R75,000/month)</option>
-                            <option>Ad Hoc Project</option>
-                            <option>Product Registration</option>
-                            <option>Label/SDS Compilation</option>
-                            <option>Regulatory Training</option>
-                            <option>GHS Compliance</option>
+                            <option>New Registration - Agric and Household</option>
+                            <option>Label Extension - Crop Product</option>
+                            <option>Label Extension submissions - public health/household product</option>
+                            <option>Re-instatement (both crop + household)</option>
+                            <option>Renewals</option>
+                            <option>Daughter and Parallel registration (both)</option>
+                            <option>Minor label changes / minor additions like pack sizes etc.</option>
+                            <option>GHS - SDS</option>
+                            <option>GHS - Label</option>
+                            <option>GHS - Classification + Rationale</option>
+                            <option>GHS - APPLICATION FORM, LIST I + LIST III</option>
+                            <option>Import Permit</option>
+                            <option>GHS TOTAL SERVICES (INC. services)</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <textarea name="message" id="formMessage" placeholder="Tell us about your regulatory needs" rows="4" required></textarea>
+                        <textarea name="message" id="formMessage" placeholder="Your Message" rows="4" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary">Request Consultation</button>
+                    <label for="formAttachment" class="file-upload-label">
+                        <span class="file-upload-icon">📎</span>
+                        <span id="fileUploadText">Attach files (optional)<span class="file-hint">Max 5MB per file</span></span>
+                    </label>
+                    <input type="file" name="attachment" id="formAttachment" multiple class="file-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.txt">
+                    <button type="submit" class="btn btn-primary btn-dark-green">Send Message</button>
                 </form>
             </div>
         </div>
@@ -492,24 +673,75 @@
 
     <script src="script.js"></script>
     <script>
+        // ===== File upload with 5MB per-file limit =====
+        const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB in bytes
+        const formAttachment = document.getElementById('formAttachment');
+        const fileUploadText = document.getElementById('fileUploadText');
+
+        function setFileLabelDefault() {
+            if (fileUploadText) {
+                fileUploadText.innerHTML = 'Attach files (optional)<span class="file-hint">Max 5MB per file</span>';
+            }
+        }
+
+        if (formAttachment && fileUploadText) {
+            formAttachment.addEventListener('change', function() {
+                if (this.files.length === 0) {
+                    setFileLabelDefault();
+                    return;
+                }
+
+                for (let i = 0; i < this.files.length; i++) {
+                    if (this.files[i].size > MAX_FILE_SIZE) {
+                        alert('File "' + this.files[i].name + '" is larger than 5MB. Please choose a smaller file.');
+                        this.value = '';
+                        setFileLabelDefault();
+                        return;
+                    }
+                }
+
+                if (this.files.length === 1) {
+                    fileUploadText.textContent = this.files[0].name;
+                } else {
+                    fileUploadText.textContent = this.files.length + ' files selected';
+                }
+            });
+        }
+
         const contactForm = document.getElementById('contactForm');
         if (contactForm) {
             contactForm.addEventListener('submit', function(e) {
+                // Safety-net re-check on submit
+                const attachmentNames = [];
+                if (formAttachment && formAttachment.files.length > 0) {
+                    for (let i = 0; i < formAttachment.files.length; i++) {
+                        if (formAttachment.files[i].size > MAX_FILE_SIZE) {
+                            e.preventDefault();
+                            alert('File "' + formAttachment.files[i].name + '" is larger than 5MB. Please choose a smaller file.');
+                            return;
+                        }
+                        attachmentNames.push(formAttachment.files[i].name);
+                    }
+                }
+
                 const formData = {
                     name: document.getElementById('formName')?.value || '',
                     email: document.getElementById('formEmail')?.value || '',
                     company: document.getElementById('formCompany')?.value || '',
+                    engagement: document.getElementById('formEngagement')?.value || '',
                     service: document.getElementById('formService')?.value || '',
                     message: document.getElementById('formMessage')?.value || '',
+                    attachments: attachmentNames,
                     timestamp: new Date().toLocaleString('en-ZA', { dateStyle: 'full', timeStyle: 'medium' })
                 };
                 localStorage.setItem('submittedFormData', JSON.stringify(formData));
 
-                // ---- NEW: Send auto-reply via Google Apps Script ----
+                // ---- Auto-reply via Google Apps Script (files excluded) ----
                 const autoReplyData = {
                     name: formData.name,
                     email: formData.email,
                     company: formData.company,
+                    engagement: formData.engagement,
                     service: formData.service,
                     message: formData.message
                 };

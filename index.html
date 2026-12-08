@@ -132,6 +132,49 @@
                 max-width: 140px;
             }
         }
+
+        /* View Services button cell (sits in the empty grid slot beside Regulatory Policy Training) */
+        .view-services-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        /* File upload styling */
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: var(--bg-primary);
+            border: 2px dashed var(--border-light);
+            border-radius: 5px;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .file-upload-label:hover {
+            border-color: #C55A11;
+            color: #C55A11;
+        }
+        .file-upload-icon {
+            font-size: 1.2rem;
+        }
+        .file-input {
+            display: none;
+        }
+        .file-hint {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
     </style>
 </head>
 <body>
@@ -314,7 +357,6 @@
                     <div class="services-summary">
                         <h3>Expert Regulatory & Compliance Services</h3>
                         <p>AgriServe Consulting provides specialized regulatory advisory, dossier compilation, trial management, label & SDS compilation, and regulatory policy training to the South African Plant Science Industry. Our tailored solutions ensure your business navigates the complex regulatory landscape with confidence and efficiency.</p>
-                        <a href="services.html" class="btn btn-primary">View Our Core Services →</a>
                     </div>
                     <div class="about-style-grid" id="services-grid">
                         <div class="about-style-card service-card">
@@ -371,6 +413,9 @@
                                 <p>Stay informed and empowered with our Regulatory Policy Training services. Our customized training programs are designed to educate your team on the latest regulatory policies and compliance requirements in the plant protection industry. Equip your staff with the knowledge and skills needed to navigate regulatory challenges confidently, fostering a culture of compliance within your organization.</p>
                             </div>
                             <button class="read-more-btn" onclick="toggleReadMore(this)">Read more</button>
+                        </div>
+                        <div class="view-services-cell">
+                            <a href="services.html" class="btn btn-primary">View Our Core Services →</a>
                         </div>
                     </div>
                 </div>
@@ -657,10 +702,10 @@
                     <h3>Get In Touch</h3>
                     <p><strong>Email:</strong> info@agri-serve.co.za</p>
                     <p><strong>Location:</strong> Pretoria, Gauteng, South Africa</p>
-                    <p><strong>Business Hours:</strong> Mon-Fri, 8:00 - 17:00</p>
+                    <p><strong>Business Hours:</strong> Mon-Fri, 9:00 - 17:00</p>
                     <p><strong>Download:</strong> <a href="AgriServe Business Profile.pdf" download class="download-link">Business Profile (PDF)</a></p>
                 </div>
-                <form class="contact-form" id="contactForm" action="https://formsubmit.co/info@agri-serve.co.za" method="POST">
+                <form class="contact-form" id="contactForm" action="https://formsubmit.co/info@agri-serve.co.za" method="POST" enctype="multipart/form-data">
                     <input type="hidden" name="_captcha" value="false">
                     <input type="hidden" name="_next" value="https://olwethu-coder.github.io/agriserve-website/thankyou.html">
                     <input type="hidden" name="_subject" value="New Inquiry from AgriServe Website">
@@ -675,18 +720,38 @@
                         <input type="text" name="company" id="formCompany" placeholder="Company Name">
                     </div>
                     <div class="form-group">
+                        <select name="engagement" id="formEngagement" required>
+                            <option value="">Select Engagement Type</option>
+                            <option>Ad Hoc Project</option>
+                            <option>Retainer Contract</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
                         <select name="service" id="formService">
                             <option>Select Service Interest</option>
-                            <option>Product Registration</option>
-                            <option>Label & SDS Compilation</option>
-                            <option>Regulatory Training</option>
-                            <option>Retainer Contract</option>
-                            <option>Ad Hoc Project</option>
+                            <option>New Registration - Agric and Household</option>
+                            <option>Label Extension - Crop Product</option>
+                            <option>Label Extension submissions - public health/household product</option>
+                            <option>Re-instatement (both crop + household)</option>
+                            <option>Renewals</option>
+                            <option>Daughter and Parallel registration (both)</option>
+                            <option>Minor label changes / minor additions like pack sizes etc.</option>
+                            <option>GHS - SDS</option>
+                            <option>GHS - Label</option>
+                            <option>GHS - Classification + Rationale</option>
+                            <option>GHS - APPLICATION FORM, LIST I + LIST III</option>
+                            <option>Import Permit</option>
+                            <option>GHS TOTAL SERVICES (INC. services)</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <textarea name="message" id="formMessage" placeholder="Your Message" rows="4" required></textarea>
                     </div>
+                    <label for="formAttachment" class="file-upload-label">
+                        <span class="file-upload-icon">📎</span>
+                        <span id="fileUploadText">Attach files (optional)<span class="file-hint">Max 5MB per file</span></span>
+                    </label>
+                    <input type="file" name="attachment" id="formAttachment" multiple class="file-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.txt">
                     <button type="submit" class="btn btn-primary">Send Message</button>
                 </form>
             </div>
@@ -727,28 +792,79 @@
             }
         }
 
+        // ===== File upload with 5MB per-file limit =====
+        const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB in bytes
+        const formAttachment = document.getElementById('formAttachment');
+        const fileUploadText = document.getElementById('fileUploadText');
+
+        function setFileLabelDefault() {
+            if (fileUploadText) {
+                fileUploadText.innerHTML = 'Attach files (optional)<span class="file-hint">Max 5MB per file</span>';
+            }
+        }
+
+        if (formAttachment && fileUploadText) {
+            formAttachment.addEventListener('change', function() {
+                if (this.files.length === 0) {
+                    setFileLabelDefault();
+                    return;
+                }
+
+                // Check each file size
+                for (let i = 0; i < this.files.length; i++) {
+                    if (this.files[i].size > MAX_FILE_SIZE) {
+                        alert('File "' + this.files[i].name + '" is larger than 5MB. Please choose a smaller file.');
+                        this.value = ''; // clear selection
+                        setFileLabelDefault();
+                        return;
+                    }
+                }
+
+                if (this.files.length === 1) {
+                    fileUploadText.textContent = this.files[0].name;
+                } else {
+                    fileUploadText.textContent = this.files.length + ' files selected';
+                }
+            });
+        }
+
         // ===== FIXED FORM SUBMISSION WITH localStorage SAVE =====
         const contactForm = document.getElementById('contactForm');
         if (contactForm) {
             contactForm.addEventListener('submit', function(e) {
                 e.preventDefault();
 
+                // Re-check file sizes on submit as a safety net
+                const attachmentNames = [];
+                if (formAttachment && formAttachment.files.length > 0) {
+                    for (let i = 0; i < formAttachment.files.length; i++) {
+                        if (formAttachment.files[i].size > MAX_FILE_SIZE) {
+                            alert('File "' + formAttachment.files[i].name + '" is larger than 5MB. Please choose a smaller file.');
+                            return;
+                        }
+                        attachmentNames.push(formAttachment.files[i].name);
+                    }
+                }
+
                 const formData = {
                     name: document.getElementById('formName')?.value || '',
                     email: document.getElementById('formEmail')?.value || '',
                     company: document.getElementById('formCompany')?.value || '',
+                    engagement: document.getElementById('formEngagement')?.value || '',
                     service: document.getElementById('formService')?.value || '',
                     message: document.getElementById('formMessage')?.value || '',
+                    attachments: attachmentNames,
                     timestamp: new Date().toLocaleString('en-ZA', { dateStyle: 'full', timeStyle: 'medium' })
                 };
 
                 localStorage.setItem('submittedFormData', JSON.stringify(formData));
 
-                // Auto-reply via Google Apps Script
+                // Auto-reply via Google Apps Script (files excluded)
                 const autoReplyData = {
                     name: formData.name,
                     email: formData.email,
                     company: formData.company,
+                    engagement: formData.engagement,
                     service: formData.service,
                     message: formData.message
                 };
