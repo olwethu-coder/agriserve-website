@@ -50,20 +50,7 @@
         .pricing-card h3 {
             color: var(--text-primary);
             font-size: 1.6rem;
-            margin-bottom: 15px;
-        }
-        
-        .price {
-            font-size: 2.5rem;
-            color: #C55A11;
-            font-weight: bold;
             margin-bottom: 20px;
-        }
-        
-        .price small {
-            font-size: 1rem;
-            color: var(--text-secondary);
-            font-weight: normal;
         }
         
         .features {
@@ -119,6 +106,8 @@
             box-shadow: 0 5px 15px var(--shadow-color);
             border-left: 4px solid #C55A11;
             transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
         }
         
         .dossiers-list li:hover {
@@ -126,9 +115,9 @@
             border-left-width: 6px;
         }
         
-        .dossiers-list li:before {
-            content: "📄";
-            margin-right: 10px;
+        .dossier-icon {
+            margin-right: 12px;
+            font-size: 1.2rem;
         }
 
         /* File upload styling */
@@ -175,10 +164,6 @@
             .pricing-card {
                 padding: 25px 20px;
                 margin-bottom: 15px;
-            }
-            
-            .price {
-                font-size: 2rem;
             }
             
             .dossiers-list {
@@ -333,19 +318,19 @@
                         <h2>DOSSIERS SERVICED</h2>
                     </div>
                     <ul class="dossiers-list">
-                        <li>New Registration - Agric and Household</li>
-                        <li>Label Extension - Crop Product</li>
-                        <li>Label Extension submissions - public health/household product</li>
-                        <li>Re-instatement (both crop + household)</li>
-                        <li>Renewals</li>
-                        <li>Daughter and Parallel registration (both)</li>
-                        <li>Minor label changes / minor additions like pack sizes etc.</li>
-                        <li>GHS - SDS</li>
-                        <li>GHS - Label</li>
-                        <li>GHS - Classification + Rationale</li>
-                        <li>GHS - APPLICATION FORM, LIST I + LIST III</li>
-                        <li>Import Permit</li>
-                        <li>GHS TOTAL SERVICES (INC. services)</li>
+                        <li><span class="dossier-icon">🌱</span> New Registration - Agric and Household</li>
+                        <li><span class="dossier-icon">🌾</span> Label Extension - Crop Product</li>
+                        <li><span class="dossier-icon">🏠</span> Label Extension submissions - public health/household product</li>
+                        <li><span class="dossier-icon">🔄</span> Re-instatement (both crop + household)</li>
+                        <li><span class="dossier-icon">⏳</span> Renewals</li>
+                        <li><span class="dossier-icon">👥</span> Daughter and Parallel registration (both)</li>
+                        <li><span class="dossier-icon">🏷️</span> Minor label changes / minor additions like pack sizes etc.</li>
+                        <li><span class="dossier-icon">🧪</span> GHS - SDS</li>
+                        <li><span class="dossier-icon">📋</span> GHS - Label</li>
+                        <li><span class="dossier-icon">📊</span> GHS - Classification + Rationale</li>
+                        <li><span class="dossier-icon">📝</span> GHS - APPLICATION FORM, LIST I + LIST III</li>
+                        <li><span class="dossier-icon">✈️</span> Import Permit</li>
+                        <li><span class="dossier-icon">⚙️</span> GHS TOTAL SERVICES (INC. services)</li>
                     </ul>
                 </div>
             </div>
@@ -388,7 +373,6 @@
                     <div class="pricing-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px;">
                         <div class="pricing-card">
                             <h3>Tier I Package</h3>
-                            <div class="price">R40,000 <small>/month</small></div>
                             <ul class="features">
                                 <li>Periodic compliance reviews</li>
                                 <li>General advisory services</li>
@@ -396,12 +380,11 @@
                                 <li>Email support</li>
                                 <li>Basic regulatory oversight</li>
                             </ul>
-                            <a href="index.html#contact" class="btn btn-primary btn-dark-green">Enquire Now</a>
+                            <a href="#contact" onclick="selectTier('Tier I Package')" class="btn btn-primary btn-dark-green">Enquire Now</a>
                         </div>
 
                         <div class="pricing-card featured">
                             <h3>Tier II Package</h3>
-                            <div class="price">R55,000 <small>/month</small></div>
                             <ul class="features">
                                 <li>All Tier I services</li>
                                 <li>All regulatory submissions</li>
@@ -410,12 +393,11 @@
                                 <li>Priority response</li>
                                 <li>Dedicated consultant</li>
                             </ul>
-                            <a href="index.html#contact" class="btn btn-primary btn-dark-green">Enquire Now</a>
+                            <a href="#contact" onclick="selectTier('Tier II Package')" class="btn btn-primary btn-dark-green">Enquire Now</a>
                         </div>
 
                         <div class="pricing-card">
                             <h3>Tier III Package</h3>
-                            <div class="price">R75,000 <small>/month</small></div>
                             <ul class="features">
                                 <li>All Tier II services</li>
                                 <li>Comprehensive regulatory oversight</li>
@@ -424,7 +406,7 @@
                                 <li>Representation in regulatory discussions</li>
                                 <li>Priority support</li>
                             </ul>
-                            <a href="index.html#contact" class="btn btn-primary btn-dark-green">Enquire Now</a>
+                            <a href="#contact" onclick="selectTier('Tier III Package')" class="btn btn-primary btn-dark-green">Enquire Now</a>
                         </div>
                     </div>
 
@@ -624,6 +606,14 @@
                         </select>
                     </div>
                     <div class="form-group">
+                        <select name="tier" id="formTier">
+                            <option value="">Select Retainer Tier (Optional)</option>
+                            <option value="Tier I Package">Tier I Package</option>
+                            <option value="Tier II Package">Tier II Package</option>
+                            <option value="Tier III Package">Tier III Package</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
                         <select name="service" id="formService">
                             <option>Select Service Interest</option>
                             <option>New Registration - Agric and Household</option>
@@ -673,6 +663,19 @@
 
     <script src="script.js"></script>
     <script>
+        // Function to auto-select tier when clicking Enquire Now
+        function selectTier(tierName) {
+            const tierSelect = document.getElementById('formTier');
+            if (tierSelect) {
+                tierSelect.value = tierName;
+            }
+            // Also auto-select 'Retainer Contract' in engagement type if it's empty
+            const engagementSelect = document.getElementById('formEngagement');
+            if (engagementSelect && !engagementSelect.value) {
+                engagementSelect.value = 'Retainer Contract';
+            }
+        }
+
         // ===== File upload with 5MB per-file limit =====
         const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB in bytes
         const formAttachment = document.getElementById('formAttachment');
@@ -711,12 +714,12 @@
         const contactForm = document.getElementById('contactForm');
         if (contactForm) {
             contactForm.addEventListener('submit', function(e) {
-                // Safety-net re-check on submit
+                e.preventDefault();
+
                 const attachmentNames = [];
                 if (formAttachment && formAttachment.files.length > 0) {
                     for (let i = 0; i < formAttachment.files.length; i++) {
                         if (formAttachment.files[i].size > MAX_FILE_SIZE) {
-                            e.preventDefault();
                             alert('File "' + formAttachment.files[i].name + '" is larger than 5MB. Please choose a smaller file.');
                             return;
                         }
@@ -729,6 +732,7 @@
                     email: document.getElementById('formEmail')?.value || '',
                     company: document.getElementById('formCompany')?.value || '',
                     engagement: document.getElementById('formEngagement')?.value || '',
+                    tier: document.getElementById('formTier')?.value || '',
                     service: document.getElementById('formService')?.value || '',
                     message: document.getElementById('formMessage')?.value || '',
                     attachments: attachmentNames,
@@ -736,12 +740,12 @@
                 };
                 localStorage.setItem('submittedFormData', JSON.stringify(formData));
 
-                // ---- Auto-reply via Google Apps Script (files excluded) ----
                 const autoReplyData = {
                     name: formData.name,
                     email: formData.email,
                     company: formData.company,
                     engagement: formData.engagement,
+                    tier: formData.tier,
                     service: formData.service,
                     message: formData.message
                 };
@@ -751,7 +755,20 @@
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                     body: new URLSearchParams(autoReplyData)
                 }).catch(err => console.log('Auto-reply error:', err));
-                // ------------------------------------------------
+
+                const formAction = contactForm.action;
+                const formMethod = contactForm.method;
+                const formBody = new FormData(contactForm);
+                
+                fetch(formAction, {
+                    method: formMethod,
+                    body: formBody
+                }).then(() => {
+                    window.location.href = 'https://olwethu-coder.github.io/agriserve-website/thankyou.html';
+                }).catch(error => {
+                    console.error('FormSubmit error:', error);
+                    window.location.href = 'https://olwethu-coder.github.io/agriserve-website/thankyou.html';
+                });
             });
         }
     </script>

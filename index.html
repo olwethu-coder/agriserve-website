@@ -175,6 +175,17 @@
             color: var(--text-light);
             margin-top: 4px;
         }
+
+        /* Dark green buttons with white text */
+        .btn-dark-green {
+            background: #093400 !important;
+            color: #ffffff !important;
+            animation: none !important;
+        }
+        .btn-dark-green:hover {
+            background: #0d4a00 !important;
+            color: #ffffff !important;
+        }
     </style>
 </head>
 <body>
@@ -186,7 +197,7 @@
                     <img src="Screenshot 2026-03-10 100855.png" alt="AgriServe Consulting Logo">
                 </div>
                 <div class="logo-condensed">
-                    <span class="logo-text">AgriServe CONSULTING</span>
+                    <span class="logo-text" style="color: #ffffff; -webkit-text-fill-color: #ffffff; background: none;">AgriServe CONSULTING</span>
                 </div>
             </div>
             <ul class="nav-links">
@@ -415,7 +426,7 @@
                             <button class="read-more-btn" onclick="toggleReadMore(this)">Read more</button>
                         </div>
                         <div class="view-services-cell">
-                            <a href="services.html" class="btn btn-primary">View Our Core Services →</a>
+                            <a href="services.html" class="btn btn-primary btn-dark-green">View Our Core Services →</a>
                         </div>
                     </div>
                 </div>
@@ -727,6 +738,14 @@
                         </select>
                     </div>
                     <div class="form-group">
+                        <select name="tier" id="formTier">
+                            <option value="">Select Retainer Tier (Optional)</option>
+                            <option value="Tier I Package">Tier I Package</option>
+                            <option value="Tier II Package">Tier II Package</option>
+                            <option value="Tier III Package">Tier III Package</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
                         <select name="service" id="formService">
                             <option>Select Service Interest</option>
                             <option>New Registration - Agric and Household</option>
@@ -752,7 +771,7 @@
                         <span id="fileUploadText">Attach files (optional)<span class="file-hint">Max 5MB per file</span></span>
                     </label>
                     <input type="file" name="attachment" id="formAttachment" multiple class="file-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.txt">
-                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <button type="submit" class="btn btn-primary btn-dark-green">Send Message</button>
                 </form>
             </div>
         </div>
@@ -851,6 +870,7 @@
                     email: document.getElementById('formEmail')?.value || '',
                     company: document.getElementById('formCompany')?.value || '',
                     engagement: document.getElementById('formEngagement')?.value || '',
+                    tier: document.getElementById('formTier')?.value || '',
                     service: document.getElementById('formService')?.value || '',
                     message: document.getElementById('formMessage')?.value || '',
                     attachments: attachmentNames,
@@ -865,6 +885,7 @@
                     email: formData.email,
                     company: formData.company,
                     engagement: formData.engagement,
+                    tier: formData.tier,
                     service: formData.service,
                     message: formData.message
                 };

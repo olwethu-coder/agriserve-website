@@ -611,6 +611,9 @@
                             <div class="info-label">Engagement Type:</div>
                             <div class="info-value highlight">${escapeHtml(data.engagement) || 'Not selected'}</div>
                             
+                            <div class="info-label">Retainer Tier:</div>
+                            <div class="info-value highlight">${escapeHtml(data.tier) || 'Not selected'}</div>
+                            
                             <div class="info-label">Service Interest:</div>
                             <div class="info-value highlight">${escapeHtml(data.service) || 'Not selected'}</div>
                             
@@ -641,7 +644,7 @@
                 
                 startConfetti();
                 // Optionally clear the data after displaying
-                localStorage.removeItem('submittedFormData');
+                // localStorage.removeItem('submittedFormData');
             } else {
                 contentSection.innerHTML = `
                     <div class="confirmation-message">
