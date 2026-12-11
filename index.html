@@ -846,17 +846,16 @@
             });
         }
 
-        // ===== FIXED FORM SUBMISSION WITH localStorage SAVE =====
+        // ===== NATIVE FORM SUBMISSION WITH localStorage SAVE =====
         const contactForm = document.getElementById('contactForm');
         if (contactForm) {
             contactForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-
-                // 1. File size check
+                // 1. File size check (If it fails, prevent submission)
                 const attachmentNames = [];
                 if (formAttachment && formAttachment.files.length > 0) {
                     for (let i = 0; i < formAttachment.files.length; i++) {
                         if (formAttachment.files[i].size > MAX_FILE_SIZE) {
+                            e.preventDefault(); // Stop submission
                             alert('File "' + formAttachment.files[i].name + '" is larger than 5MB. Please choose a smaller file.');
                             return;
                         }
@@ -878,7 +877,7 @@
                 };
                 localStorage.setItem('submittedFormData', JSON.stringify(formData));
 
-                // 3. Google Apps Script Auto-Reply (UPDATED URL)
+                // 3. Google Apps Script Auto-Reply (Using keepalive so it doesn't cancel on page reload)
                 const autoReplyData = {
                     name: formData.name,
                     email: formData.email,
@@ -891,29 +890,12 @@
                 fetch('https://script.google.com/macros/s/AKfycbysHGCkxJFgJtcUDmiTs9wXsGyqMorxQUO8-lmahmiR_fnTKjRqsJIM2-RUHvi2U7cf/exec', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: new URLSearchParams(autoReplyData)
-                }).then(res => console.log('Auto-reply success:', res))
-                  .catch(err => console.error('Auto-reply error:', err));
+                    body: new URLSearchParams(autoReplyData),
+                    keepalive: true // <--- IMPORTANT
+                }).catch(err => console.error('Auto-reply error:', err));
 
-                // 4. FormSubmit AJAX Endpoint
-                const formBody = new FormData(contactForm);
-                
-                fetch('https://formsubmit.co/ajax/info@agri-serve.co.za', {
-                    method: 'POST',
-                    body: formBody,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                })
-                .then(response => response.json())
-                .then(data => {
-                    console.log('FormSubmit Success:', data);
-                    window.location.href = 'https://olwethu-coder.github.io/agriserve-website/thankyou.html';
-                })
-                .catch(error => {
-                    console.error('FormSubmit Error:', error);
-                    window.location.href = 'https://olwethu-coder.github.io/agriserve-website/thankyou.html';
-                });
+                // NOTE: We DO NOT call e.preventDefault() here.
+                // The browser will now proceed with the native form submission to FormSubmit (which supports files).
             });
         }
 
