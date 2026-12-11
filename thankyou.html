@@ -377,26 +377,18 @@
             cursor: pointer;
         }
 
-        .btn-primary {
-            background: linear-gradient(135deg, #C55A11, #8DC63F);
-            color: white;
+        /* --- NEW BUTTON STYLES --- */
+        .btn-dark-green {
+            background: #093400;
+            color: #ffffff;
+            border: 2px solid #093400;
         }
 
-        .btn-primary:hover {
+        .btn-dark-green:hover {
+            background: #0d4a00;
+            color: #ffffff;
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(197, 90, 17, 0.3);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: #093400;
-            border: 2px solid #8DC63F;
-        }
-
-        .btn-secondary:hover {
-            background: #8DC63F;
-            color: #093400;
-            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(9, 52, 0, 0.3);
         }
 
         .empty-state {
@@ -636,15 +628,13 @@
                     </div>
 
                     <div class="button-group">
-                        <a href="index.html" class="btn btn-primary">🏠 Return to Homepage</a>
-                        <a href="services.html" class="btn btn-secondary">📋 View Our Services</a>
-                        <a href="index.html#contact" class="btn btn-secondary">✉️ Contact Us Again</a>
+                        <a href="index.html" class="btn btn-dark-green">🏠 Return to Homepage</a>
+                        <a href="services.html" class="btn btn-dark-green">📋 View Our Services</a>
+                        <a href="index.html#contact" class="btn btn-dark-green">✉️ Contact Us Again</a>
                     </div>
                 `;
                 
                 startConfetti();
-                // Optionally clear the data after displaying
-                // localStorage.removeItem('submittedFormData');
             } else {
                 contentSection.innerHTML = `
                     <div class="confirmation-message">
@@ -657,8 +647,8 @@
                     </div>
                     
                     <div class="button-group">
-                        <a href="index.html" class="btn btn-primary">🏠 Return to Homepage</a>
-                        <a href="index.html#contact" class="btn btn-secondary">✉️ Go to Contact Form</a>
+                        <a href="index.html" class="btn btn-dark-green">🏠 Return to Homepage</a>
+                        <a href="index.html#contact" class="btn btn-dark-green">✉️ Go to Contact Form</a>
                     </div>
                 `;
             }

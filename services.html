@@ -154,6 +154,15 @@
             color: var(--text-light);
             margin-top: 4px;
         }
+
+        /* Remove gradient overlay for emojis in Country Cards */
+        .country-card .card-icon {
+            background: none;
+            -webkit-background-clip: initial;
+            background-clip: initial;
+            color: initial;
+            -webkit-text-fill-color: initial;
+        }
         
         @media (max-width: 768px) {
             .pricing-card.featured {
@@ -756,7 +765,7 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                     body: new URLSearchParams(autoReplyData),
-                    keepalive: true // <--- IMPORTANT
+                    keepalive: true
                 }).catch(err => console.error('Auto-reply error:', err));
 
                 // NOTE: We DO NOT call e.preventDefault() here.
