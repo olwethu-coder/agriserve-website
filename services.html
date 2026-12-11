@@ -711,10 +711,7 @@
             });
         }
 
-        /* =========================================================
-           TEMPORARILY DISABLED FOR FORMSUBMIT ACTIVATION (PHASE 1)
-           ========================================================= */
-        /*
+        // ===== FIXED FORM SUBMISSION WITH localStorage SAVE =====
         const contactForm = document.getElementById('contactForm');
         if (contactForm) {
             contactForm.addEventListener('submit', function(e) {
@@ -744,6 +741,7 @@
                 };
                 localStorage.setItem('submittedFormData', JSON.stringify(formData));
 
+                // 3. Google Apps Script Auto-Reply (UPDATED URL)
                 const autoReplyData = {
                     name: formData.name,
                     email: formData.email,
@@ -753,29 +751,33 @@
                     service: formData.service,
                     message: formData.message
                 };
-                fetch('https://script.google.com/macros/s/AKfycbwm_MTK21V_2CDpcB8fOlnZgNERqse0TDb16aamPLhi-a5I4EDVzyMmfcc1i8ETkUrJdA/exec', {
+                fetch('https://script.google.com/macros/s/AKfycbysHGCkxJFgJtcUDmiTs9wXsGyqMorxQUO8-lmahmiR_fnTKjRqsJIM2-RUHvi2U7cf/exec', {
                     method: 'POST',
-                    mode: 'no-cors',
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                     body: new URLSearchParams(autoReplyData)
-                }).catch(err => console.log('Auto-reply error:', err));
+                }).then(res => console.log('Auto-reply success:', res))
+                  .catch(err => console.error('Auto-reply error:', err));
 
-                const formAction = contactForm.action;
-                const formMethod = contactForm.method;
                 const formBody = new FormData(contactForm);
                 
-                fetch(formAction, {
-                    method: formMethod,
-                    body: formBody
-                }).then(() => {
+                fetch('https://formsubmit.co/ajax/info@agri-serve.co.za', {
+                    method: 'POST',
+                    body: formBody,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('FormSubmit Success:', data);
                     window.location.href = 'https://olwethu-coder.github.io/agriserve-website/thankyou.html';
-                }).catch(error => {
-                    console.error('FormSubmit error:', error);
+                })
+                .catch(error => {
+                    console.error('FormSubmit Error:', error);
                     window.location.href = 'https://olwethu-coder.github.io/agriserve-website/thankyou.html';
                 });
             });
         }
-        */
     </script>
 </body>
 </html>
