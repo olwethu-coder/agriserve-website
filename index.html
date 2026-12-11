@@ -133,7 +133,7 @@
             }
         }
 
-        /* View Services button cell (sits in the empty grid slot beside Regulatory Policy Training) */
+        /* View Services button cell */
         .view-services-cell {
             display: flex;
             align-items: center;
@@ -829,11 +829,10 @@
                     return;
                 }
 
-                // Check each file size
                 for (let i = 0; i < this.files.length; i++) {
                     if (this.files[i].size > MAX_FILE_SIZE) {
                         alert('File "' + this.files[i].name + '" is larger than 5MB. Please choose a smaller file.');
-                        this.value = ''; // clear selection
+                        this.value = '';
                         setFileLabelDefault();
                         return;
                     }
@@ -847,13 +846,15 @@
             });
         }
 
-        // ===== FIXED FORM SUBMISSION WITH localStorage SAVE =====
+        /* =========================================================
+           TEMPORARILY DISABLED FOR FORMSUBMIT ACTIVATION (PHASE 1)
+           ========================================================= */
+        /*
         const contactForm = document.getElementById('contactForm');
         if (contactForm) {
             contactForm.addEventListener('submit', function(e) {
                 e.preventDefault();
 
-                // Re-check file sizes on submit as a safety net
                 const attachmentNames = [];
                 if (formAttachment && formAttachment.files.length > 0) {
                     for (let i = 0; i < formAttachment.files.length; i++) {
@@ -876,10 +877,8 @@
                     attachments: attachmentNames,
                     timestamp: new Date().toLocaleString('en-ZA', { dateStyle: 'full', timeStyle: 'medium' })
                 };
-
                 localStorage.setItem('submittedFormData', JSON.stringify(formData));
 
-                // Auto-reply via Google Apps Script (files excluded)
                 const autoReplyData = {
                     name: formData.name,
                     email: formData.email,
@@ -896,7 +895,6 @@
                     body: new URLSearchParams(autoReplyData)
                 }).catch(err => console.log('Auto-reply error:', err));
 
-                // Submit to FormSubmit using fetch
                 const formAction = contactForm.action;
                 const formMethod = contactForm.method;
                 const formBody = new FormData(contactForm);
@@ -912,6 +910,7 @@
                 });
             });
         }
+        */
 
         // Ensure all service cards start with short text visible, full hidden
         document.querySelectorAll('.service-card').forEach(card => {
