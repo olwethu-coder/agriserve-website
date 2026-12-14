@@ -725,11 +725,12 @@
                     <p><strong>Business Hours:</strong> Mon-Fri, 9:00 - 17:00</p>
                     <p><strong>Download:</strong> <a href="AgriServe Business Profile.pdf" download class="download-link">Business Profile (PDF)</a></p>
                 </div>
-                <form class="contact-form" id="contactForm" action="https://formsubmit.co/info@agri-serve.co.za" method="POST" enctype="multipart/form-data">
-                    <input type="hidden" name="_captcha" value="false">
-                    <input type="hidden" name="_next" value="https://olwethu-coder.github.io/agriserve-website/thankyou.html">
-                    <input type="hidden" name="_subject" value="New Inquiry from AgriServe Website">
-                    <input type="hidden" name="_autoresponse" value="Good day,\n\nThis email serves to confirm receipt of your business inquiry. A member of our team will be in contact with you within the next 24 hours to arrange a time to discuss the requested services.\n\nKind Regards\nAGRISERVE CONSULTING TEAM\nEmail: info@agri-serve.co.za\nAddress: Pretoria | Gauteng\nWebsite: www.agri-serve.co.za\n\nAgriServe\nCONSULTING">
+                <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="access_key" value="b0fb7a16-9457-48f5-98a4-86b47b2a96bc">
+                    <input type="hidden" name="subject" value="New Inquiry from AgriServe Website">
+                    <input type="hidden" name="from_name" value="AgriServe Consulting Website">
+                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
                     <div class="form-group">
                         <input type="text" name="name" id="formName" placeholder="Your Name" required>
                     </div>
@@ -855,60 +856,75 @@
             });
         }
 
-        // ===== NATIVE FORM SUBMISSION WITH localStorage SAVE =====
+        // ===== FORM SUBMISSION (Web3Forms + Auto-Reply + localStorage) =====
         const contactForm = document.getElementById('contactForm');
         if (contactForm) {
             contactForm.addEventListener('submit', function(e) {
-                try {
-                    // 1. File size check (If it fails, prevent submission)
-                    const attachmentNames = [];
-                    if (formAttachment && formAttachment.files.length > 0) {
-                        for (let i = 0; i < formAttachment.files.length; i++) {
-                            if (formAttachment.files[i].size > MAX_FILE_SIZE) {
-                                e.preventDefault(); // Stop submission
-                                alert('File "' + formAttachment.files[i].name + '" is larger than 5MB. Please choose a smaller file.');
-                                return;
-                            }
-                            attachmentNames.push(formAttachment.files[i].name);
+                e.preventDefault();
+
+                // 1. File size check
+                const attachmentNames = [];
+                if (formAttachment && formAttachment.files.length > 0) {
+                    for (let i = 0; i < formAttachment.files.length; i++) {
+                        if (formAttachment.files[i].size > MAX_FILE_SIZE) {
+                            alert('File "' + formAttachment.files[i].name + '" is larger than 5MB. Please choose a smaller file.');
+                            return;
                         }
+                        attachmentNames.push(formAttachment.files[i].name);
                     }
-
-                    // 2. Save to localStorage for Thank You page
-                    const formData = {
-                        name: document.getElementById('formName')?.value || '',
-                        email: document.getElementById('formEmail')?.value || '',
-                        company: document.getElementById('formCompany')?.value || '',
-                        engagement: document.getElementById('formEngagement')?.value || '',
-                        tier: document.getElementById('formTier')?.value || '',
-                        service: document.getElementById('formService')?.value || '',
-                        message: document.getElementById('formMessage')?.value || '',
-                        attachments: attachmentNames,
-                        timestamp: new Date().toLocaleString('en-ZA', { dateStyle: 'full', timeStyle: 'medium' })
-                    };
-                    localStorage.setItem('submittedFormData', JSON.stringify(formData));
-
-                    // 3. Google Apps Script Auto-Reply (Using keepalive so it doesn't cancel on page reload)
-                    const autoReplyData = {
-                        name: formData.name,
-                        email: formData.email,
-                        company: formData.company,
-                        engagement: formData.engagement,
-                        tier: formData.tier,
-                        service: formData.service,
-                        message: formData.message
-                    };
-                    fetch('https://script.google.com/macros/s/AKfycbz5_HhZ7is2na7k6F4G51GczIp8FXgstfEpMbTt9tZFEN0kpkBZEpXe1xm0wC3yNKnKNQ/exec', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                        body: new URLSearchParams(autoReplyData),
-                        keepalive: true
-                    }).catch(err => console.error('Auto-reply error:', err));
-
-                } catch (error) {
-                    console.error('Error in form submission script:', error);
-                    // If our JS fails, we do NOT call e.preventDefault(). 
-                    // The native form submission will proceed and still send to FormSubmit.
                 }
+
+                // 2. Save to localStorage for Thank You page
+                const formData = {
+                    name: document.getElementById('formName')?.value || '',
+                    email: document.getElementById('formEmail')?.value || '',
+                    company: document.getElementById('formCompany')?.value || '',
+                    engagement: document.getElementById('formEngagement')?.value || '',
+                    tier: document.getElementById('formTier')?.value || '',
+                    service: document.getElementById('formService')?.value || '',
+                    message: document.getElementById('formMessage')?.value || '',
+                    attachments: attachmentNames,
+                    timestamp: new Date().toLocaleString('en-ZA', { dateStyle: 'full', timeStyle: 'medium' })
+                };
+                localStorage.setItem('submittedFormData', JSON.stringify(formData));
+
+                // 3. Google Apps Script Auto-Reply
+                const autoReplyData = {
+                    name: formData.name,
+                    email: formData.email,
+                    company: formData.company,
+                    engagement: formData.engagement,
+                    tier: formData.tier,
+                    service: formData.service,
+                    message: formData.message
+                };
+                fetch('https://script.google.com/macros/s/AKfycbz5_HhZ7is2na7k6F4G51GczIp8FXgstfEpMbTt9tZFEN0kpkBZEpXe1xm0wC3yNKnKNQ/exec', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams(autoReplyData),
+                    keepalive: true
+                }).catch(err => console.error('Auto-reply error:', err));
+
+                // 4. Web3Forms Submission
+                const formBody = new FormData(contactForm);
+
+                fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formBody
+                })
+                .then(async (response) => {
+                    const result = await response.json();
+                    if (response.status === 200 && result.success) {
+                        window.location.href = 'https://olwethu-coder.github.io/agriserve-website/thankyou.html';
+                    } else {
+                        console.error('Web3Forms Error:', result);
+                        alert('Something went wrong while sending your message. Please try again or email us at info@agri-serve.co.za.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Web3Forms Fetch Error:', error);
+                    alert('Network error. Please check your connection and try again.');
+                });
             });
         }
 
