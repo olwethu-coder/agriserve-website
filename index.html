@@ -859,52 +859,56 @@
         const contactForm = document.getElementById('contactForm');
         if (contactForm) {
             contactForm.addEventListener('submit', function(e) {
-                // 1. File size check (If it fails, prevent submission)
-                const attachmentNames = [];
-                if (formAttachment && formAttachment.files.length > 0) {
-                    for (let i = 0; i < formAttachment.files.length; i++) {
-                        if (formAttachment.files[i].size > MAX_FILE_SIZE) {
-                            e.preventDefault(); // Stop submission
-                            alert('File "' + formAttachment.files[i].name + '" is larger than 5MB. Please choose a smaller file.');
-                            return;
+                try {
+                    // 1. File size check (If it fails, prevent submission)
+                    const attachmentNames = [];
+                    if (formAttachment && formAttachment.files.length > 0) {
+                        for (let i = 0; i < formAttachment.files.length; i++) {
+                            if (formAttachment.files[i].size > MAX_FILE_SIZE) {
+                                e.preventDefault(); // Stop submission
+                                alert('File "' + formAttachment.files[i].name + '" is larger than 5MB. Please choose a smaller file.');
+                                return;
+                            }
+                            attachmentNames.push(formAttachment.files[i].name);
                         }
-                        attachmentNames.push(formAttachment.files[i].name);
                     }
+
+                    // 2. Save to localStorage for Thank You page
+                    const formData = {
+                        name: document.getElementById('formName')?.value || '',
+                        email: document.getElementById('formEmail')?.value || '',
+                        company: document.getElementById('formCompany')?.value || '',
+                        engagement: document.getElementById('formEngagement')?.value || '',
+                        tier: document.getElementById('formTier')?.value || '',
+                        service: document.getElementById('formService')?.value || '',
+                        message: document.getElementById('formMessage')?.value || '',
+                        attachments: attachmentNames,
+                        timestamp: new Date().toLocaleString('en-ZA', { dateStyle: 'full', timeStyle: 'medium' })
+                    };
+                    localStorage.setItem('submittedFormData', JSON.stringify(formData));
+
+                    // 3. Google Apps Script Auto-Reply (Using keepalive so it doesn't cancel on page reload)
+                    const autoReplyData = {
+                        name: formData.name,
+                        email: formData.email,
+                        company: formData.company,
+                        engagement: formData.engagement,
+                        tier: formData.tier,
+                        service: formData.service,
+                        message: formData.message
+                    };
+                    fetch('https://script.google.com/macros/s/AKfycbwnjX9diuVjXoK8HcUvn-GMSTZyiZjxrmGlJfTA4P5L0_vVopvYAWLYhEdmx6XVhDay6Q/exec', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: new URLSearchParams(autoReplyData),
+                        keepalive: true
+                    }).catch(err => console.error('Auto-reply error:', err));
+
+                } catch (error) {
+                    console.error('Error in form submission script:', error);
+                    // If our JS fails, we do NOT call e.preventDefault(). 
+                    // The native form submission will proceed and still send to FormSubmit.
                 }
-
-                // 2. Save to localStorage for Thank You page
-                const formData = {
-                    name: document.getElementById('formName')?.value || '',
-                    email: document.getElementById('formEmail')?.value || '',
-                    company: document.getElementById('formCompany')?.value || '',
-                    engagement: document.getElementById('formEngagement')?.value || '',
-                    tier: document.getElementById('formTier')?.value || '',
-                    service: document.getElementById('formService')?.value || '',
-                    message: document.getElementById('formMessage')?.value || '',
-                    attachments: attachmentNames,
-                    timestamp: new Date().toLocaleString('en-ZA', { dateStyle: 'full', timeStyle: 'medium' })
-                };
-                localStorage.setItem('submittedFormData', JSON.stringify(formData));
-
-                // 3. Google Apps Script Auto-Reply (Using keepalive so it doesn't cancel on page reload)
-                const autoReplyData = {
-                    name: formData.name,
-                    email: formData.email,
-                    company: formData.company,
-                    engagement: formData.engagement,
-                    tier: formData.tier,
-                    service: formData.service,
-                    message: formData.message
-                };
-                fetch('https://script.google.com/macros/s/AKfycbyHRPgw0eAD_7vaGzjK8Ep-pFeR5uXXK0URMHEry37qKqfUDfvPXRfSUu53rodb9KmIcw/exec', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: new URLSearchParams(autoReplyData),
-                    keepalive: true
-                }).catch(err => console.error('Auto-reply error:', err));
-
-                // NOTE: We DO NOT call e.preventDefault() here.
-                // The browser will now proceed with the native form submission to FormSubmit (which supports files).
             });
         }
 
