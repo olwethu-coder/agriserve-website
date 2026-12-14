@@ -141,41 +141,6 @@
             height: 100%;
         }
 
-        /* File upload styling */
-        .file-upload-label {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 12px 20px;
-            background: var(--bg-primary);
-            border: 2px dashed var(--border-light);
-            border-radius: 5px;
-            cursor: pointer;
-            color: var(--text-primary);
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-            text-align: center;
-            width: 100%;
-            margin-bottom: 20px;
-        }
-        .file-upload-label:hover {
-            border-color: #C55A11;
-            color: #C55A11;
-        }
-        .file-upload-icon {
-            font-size: 1.2rem;
-        }
-        .file-input {
-            display: none;
-        }
-        .file-hint {
-            display: block;
-            font-size: 0.75rem;
-            color: var(--text-light);
-            margin-top: 4px;
-        }
-
         /* Dark green buttons with white text */
         .btn-dark-green {
             background: #093400 !important;
@@ -725,7 +690,7 @@
                     <p><strong>Business Hours:</strong> Mon-Fri, 9:00 - 17:00</p>
                     <p><strong>Download:</strong> <a href="AgriServe Business Profile.pdf" download class="download-link">Business Profile (PDF)</a></p>
                 </div>
-                <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
+                <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
                     <input type="hidden" name="access_key" value="b0fb7a16-9457-48f5-98a4-86b47b2a96bc">
                     <input type="hidden" name="subject" value="New Inquiry from AgriServe Website">
                     <input type="hidden" name="from_name" value="AgriServe Consulting Website">
@@ -776,11 +741,6 @@
                     <div class="form-group">
                         <textarea name="message" id="formMessage" placeholder="Your Message" rows="4" required></textarea>
                     </div>
-                    <label for="formAttachment" class="file-upload-label">
-                        <span class="file-upload-icon">📎</span>
-                        <span id="fileUploadText">Attach files (optional)<span class="file-hint">Max 5MB per file</span></span>
-                    </label>
-                    <input type="file" name="attachment" id="formAttachment" multiple class="file-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.txt">
                     <button type="submit" class="btn btn-primary btn-dark-green">Send Message</button>
                 </form>
             </div>
@@ -821,60 +781,13 @@
             }
         }
 
-        // ===== File upload with 5MB per-file limit =====
-        const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB in bytes
-        const formAttachment = document.getElementById('formAttachment');
-        const fileUploadText = document.getElementById('fileUploadText');
-
-        function setFileLabelDefault() {
-            if (fileUploadText) {
-                fileUploadText.innerHTML = 'Attach files (optional)<span class="file-hint">Max 5MB per file</span>';
-            }
-        }
-
-        if (formAttachment && fileUploadText) {
-            formAttachment.addEventListener('change', function() {
-                if (this.files.length === 0) {
-                    setFileLabelDefault();
-                    return;
-                }
-
-                for (let i = 0; i < this.files.length; i++) {
-                    if (this.files[i].size > MAX_FILE_SIZE) {
-                        alert('File "' + this.files[i].name + '" is larger than 5MB. Please choose a smaller file.');
-                        this.value = '';
-                        setFileLabelDefault();
-                        return;
-                    }
-                }
-
-                if (this.files.length === 1) {
-                    fileUploadText.textContent = this.files[0].name;
-                } else {
-                    fileUploadText.textContent = this.files.length + ' files selected';
-                }
-            });
-        }
-
         // ===== FORM SUBMISSION (Web3Forms + Auto-Reply + localStorage) =====
         const contactForm = document.getElementById('contactForm');
         if (contactForm) {
             contactForm.addEventListener('submit', function(e) {
                 e.preventDefault();
 
-                // 1. File size check
-                const attachmentNames = [];
-                if (formAttachment && formAttachment.files.length > 0) {
-                    for (let i = 0; i < formAttachment.files.length; i++) {
-                        if (formAttachment.files[i].size > MAX_FILE_SIZE) {
-                            alert('File "' + formAttachment.files[i].name + '" is larger than 5MB. Please choose a smaller file.');
-                            return;
-                        }
-                        attachmentNames.push(formAttachment.files[i].name);
-                    }
-                }
-
-                // 2. Save to localStorage for Thank You page
+                // 1. Save to localStorage for Thank You page
                 const formData = {
                     name: document.getElementById('formName')?.value || '',
                     email: document.getElementById('formEmail')?.value || '',
@@ -883,12 +796,12 @@
                     tier: document.getElementById('formTier')?.value || '',
                     service: document.getElementById('formService')?.value || '',
                     message: document.getElementById('formMessage')?.value || '',
-                    attachments: attachmentNames,
+                    attachments: [],
                     timestamp: new Date().toLocaleString('en-ZA', { dateStyle: 'full', timeStyle: 'medium' })
                 };
                 localStorage.setItem('submittedFormData', JSON.stringify(formData));
 
-                // 3. Google Apps Script Auto-Reply
+                // 2. Google Apps Script Auto-Reply
                 const autoReplyData = {
                     name: formData.name,
                     email: formData.email,
@@ -905,7 +818,7 @@
                     keepalive: true
                 }).catch(err => console.error('Auto-reply error:', err));
 
-                // 4. Web3Forms Submission
+                // 3. Web3Forms Submission
                 const formBody = new FormData(contactForm);
 
                 fetch('https://api.web3forms.com/submit', {
