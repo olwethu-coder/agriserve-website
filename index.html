@@ -160,6 +160,31 @@
             color: initial;
             -webkit-text-fill-color: initial;
         }
+
+        /* Team section department headings */
+        .team-dept-heading {
+            grid-column: 1 / -1;
+            color: var(--text-primary);
+            font-size: 1.6rem;
+            margin: 20px 0 -10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #8DC63F;
+            text-align: left;
+        }
+        .team-intro-text {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto 40px;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        .team-dept-intro {
+            grid-column: 1 / -1;
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin: -10px 0 5px;
+        }
     </style>
 </head>
 <body>
@@ -436,8 +461,13 @@
                 <div class="container">
                     <div class="section-title-wrapper">
                         <h2>OUR TEAM</h2>
+                        <p class="team-intro-text">Our multidisciplinary team combines regulatory, technical and operational expertise to support the development, registration and management of agricultural remedies in South Africa.</p>
                     </div>
+
                     <div class="about-style-grid team-grid-about">
+                        <!-- Leadership -->
+                        <h3 class="team-dept-heading">Leadership</h3>
+
                         <div class="about-style-card team-card-about">
                             <div class="team-photo team-photo-img">
                                 <img src="team/nomfundo-mfeka.jpg" alt="Nomfundo Mfeka">
@@ -445,80 +475,98 @@
                             <h3>Nomfundo Mfeka</h3>
                             <p class="team-title">Managing Director</p>
                             <p class="team-qual">BSc; MBA</p>
-                            <p class="team-bio">Over 13 years of senior management experience in the Plant Science industry. Specialist in Regulatory Affairs and Stakeholder Management.</p>
+                            <p class="team-bio">Nomfundo leads AgriServe Consulting, bringing more than 13 years of senior management experience in the Plant Science industry. With specialist expertise in Regulatory Affairs and Stakeholder Management, she guides clients through the regulatory requirements for agricultural remedies and supports effective engagement with industry stakeholders and regulatory authorities. Under her leadership, AgriServe provides strategic regulatory and technical support that helps clients navigate compliance requirements and progress product development and market access.</p>
                         </div>
+
+                        <!-- Operations -->
+                        <h3 class="team-dept-heading">Operations</h3>
+
+                        <div class="about-style-card team-card-about">
+                            <div class="team-photo team-photo-img">
+                                <img src="team/dineo-mkhonza.jpg" alt="Dineo Mkhonza">
+                            </div>
+                            <h3>Dineo Mkhonza</h3>
+                            <p class="team-title">Operations and Client Portfolio Co-ordinator</p>
+                            <p class="team-bio">Dineo supports the day-to-day coordination of AgriServe's operations and client portfolio. She manages key administrative processes, including document control, scheduling and the coordination of project information. By keeping activities organised and maintaining communication across the Regulatory and Technical teams, she helps projects progress efficiently and ensures that important deadlines and client requirements remain in focus.</p>
+                        </div>
+
                         <div class="about-style-card team-card-about">
                             <div class="team-photo team-photo-img">
                                 <img src="team/londa-mfeka.jpg" alt="Londa Mfeka">
                             </div>
                             <h3>Londa Mfeka</h3>
-                            <p class="team-title">Operations Manager</p>
-                            <p class="team-bio">Specialist in project management with strong focus on client experience, overseeing all regulatory consulting projects.</p>
+                            <p class="team-title">Technical Operations Manager</p>
+                            <p class="team-bio">Londa oversees AgriServe's technical operations and the management of development-related projects. He coordinates the delivery of experimental data projects, aligning trial activities, resources, stakeholders and timelines to support reliable project execution. With a strong focus on project management and client experience, Londa drives effective workflows and continuous improvement to ensure that technical work is delivered efficiently and in line with client requirements.</p>
                         </div>
+
+                        <!-- Regulatory Affairs -->
+                        <h3 class="team-dept-heading">Regulatory Affairs</h3>
+
                         <div class="about-style-card team-card-about">
                             <div class="team-photo team-photo-img">
                                 <img src="team/zenande-mkhonza.jpg" alt="Zenande Mkhonza">
                             </div>
                             <h3>Zenande Mkhonza</h3>
                             <p class="team-title">Principal Regulatory Lead</p>
-                            <p class="team-bio">Expert in agricultural remedies compliance and product registration, guiding teams through approval processes.</p>
+                            <p class="team-bio">Zenande leads AgriServe's regulatory affairs function, providing direction and oversight on the compliance and registration of agricultural remedies. She guides the preparation and progression of registration applications, engages with clients, stakeholders and the relevant regulatory authorities, and supports the team in navigating regulatory requirements. Her role is central to maintaining the quality, consistency and regulatory integrity of the services delivered to clients.</p>
                         </div>
-                        <div class="about-style-card team-card-about">
-                            <div class="team-photo team-photo-img">
-                                <img src="team/ndumiso-mkhonza.jpg" alt="Ndumiso Mkhonza">
-                            </div>
-                            <h3>Ndumiso Mkhonza</h3>
-                            <p class="team-title">Technical Assistant</p>
-                            <p class="team-bio">Supporting regulatory compliance through dossier preparation, data analysis, and regulatory documentation.</p>
-                        </div>
-                        <div class="about-style-card team-card-about">
-                            <div class="team-photo team-photo-img">
-                                <img src="team/lindelani-mkhize.jpg" alt="Lindelani Mkhize">
-                            </div>
-                            <h3>Lindelani Mkhize</h3>
-                            <p class="team-title">Technical Assistant</p>
-                            <p class="team-bio">Supporting regulatory compliance through dossier preparation and regulatory documentation for smooth approvals.</p>
-                        </div>
+
                         <div class="about-style-card team-card-about">
                             <div class="team-photo team-photo-img">
                                 <img src="team/nombuso-mkhonza.jpg" alt="Nombuso Mkhonza">
                             </div>
                             <h3>Nombuso Mkhonza</h3>
-                            <p class="team-title">Office Administrator</p>
-                            <p class="team-bio">Providing essential administrative support, document management, and regulatory compliance coordination.</p>
+                            <p class="team-title">Regulatory Affairs Assistant</p>
+                            <p class="team-bio">Nombuso supports the preparation and coordination of agricultural remedy registration dossiers. Working under the guidance of the Principal Regulatory Lead, she contributes to the review and organisation of technical information, data and supporting regulatory documentation, helping ensure that submissions are complete, accurate and ready for assessment.</p>
                         </div>
-                        <!-- Removed Rearabetswe Gabonewe -->
-                        <div class="about-style-card team-card-about">
-                            <div class="team-photo team-photo-img">
-                                <img src="team/brian-fakaza.jpg" alt="Brian Fakaza">
-                            </div>
-                            <h3>Brian Fakaza</h3>
-                            <p class="team-title">[Add Title]</p>
-                            <p class="team-bio">[Add bio/description]</p>
-                        </div>
-                        <div class="about-style-card team-card-about">
-                            <div class="team-photo team-photo-img">
-                                <img src="team/dineo-mkhonza.jpg" alt="Dineo Mkhonza">
-                            </div>
-                            <h3>Dineo Mkhonza</h3>
-                            <p class="team-title">[Add Title]</p>
-                            <p class="team-bio">[Add bio/description]</p>
-                        </div>
+
                         <div class="about-style-card team-card-about">
                             <div class="team-photo team-photo-img">
                                 <img src="team/olwethu-zondi.jpg" alt="Olwethu Zondi">
                             </div>
                             <h3>Olwethu Zondi</h3>
-                            <p class="team-title">[Add Title]</p>
-                            <p class="team-bio">[Add bio/description]</p>
+                            <p class="team-title">Regulatory Affairs Assistant</p>
+                            <p class="team-bio">Olwethu provides regulatory affairs support across agricultural remedy registration projects. Her work includes assisting with dossier compilation, organising and reviewing supporting information, and preparing regulatory documentation. In collaboration with the Principal Regulatory Lead, she helps keep submission activities on track and supports the consistent management of client registration requirements.</p>
                         </div>
+
                         <div class="about-style-card team-card-about">
                             <div class="team-photo team-photo-img">
                                 <img src="team/siphesihle-mdluli.jpg" alt="Siphesihle Mdluli">
                             </div>
                             <h3>Siphesihle Mdluli</h3>
-                            <p class="team-title">[Add Title]</p>
-                            <p class="team-bio">[Add bio/description]</p>
+                            <p class="team-title">Regulatory Affairs Assistant</p>
+                            <p class="team-bio">Siphesihle assists with the compilation and coordination of regulatory dossiers for agricultural remedies. This includes working with registration data and supporting documents to help maintain clear, well-organised and submission-ready applications. In close collaboration with the Principal Regulatory Lead, Siphesihle contributes to the efficient progression of regulatory submissions and related client requirements.</p>
+                        </div>
+
+                        <!-- Technical Operations -->
+                        <h3 class="team-dept-heading">Technical Operations</h3>
+                        <p class="team-dept-intro">The Technical Assistants work alongside the Technical Operations Manager to support the coordination and administration of AgriServe's trial programmes and supplier-related activities. Each assistant contributes across the wider technical workflow, with a designated area of responsibility:</p>
+
+                        <div class="about-style-card team-card-about">
+                            <div class="team-photo team-photo-img">
+                                <img src="team/lindelani-mkhize.jpg" alt="Lindelani Mkhize">
+                            </div>
+                            <h3>Lindelani Mkhize</h3>
+                            <p class="team-title">Technical Assistant – Trialist Co-ordination</p>
+                            <p class="team-bio">Lindelani's primary responsibility is the coordination of trial activities with trialists. He liaises with trialists to support the planning and organisation of trial work, follows up on progress and helps ensure that trial-related requirements and timelines are communicated and managed effectively. His work supports the smooth coordination of field activities and the flow of information between trialists and AgriServe.</p>
+                        </div>
+
+                        <div class="about-style-card team-card-about">
+                            <div class="team-photo team-photo-img">
+                                <img src="team/ndumiso-mkhonza.jpg" alt="Ndumiso Mkhonza">
+                            </div>
+                            <h3>Ndumiso Mkhonza</h3>
+                            <p class="team-title">Technical Assistant – Trial Protocol Administration</p>
+                            <p class="team-bio">Ndumiso's primary responsibility is the administrative management of trial protocols. He coordinates the preparation, organisation, tracking and maintenance of protocol documentation, helping ensure that the relevant records are properly managed and available throughout the trial process. His work supports consistency, document control and the effective administration of trial requirements.</p>
+                        </div>
+
+                        <div class="about-style-card team-card-about">
+                            <div class="team-photo team-photo-img">
+                                <img src="team/brian-fakaza.jpg" alt="Brian Fakazi">
+                            </div>
+                            <h3>Brian Fakazi</h3>
+                            <p class="team-title">Technical Assistant – Supplier Management</p>
+                            <p class="team-bio">Brian's primary responsibility is supplier management in support of AgriServe's technical and trial operations. He coordinates supplier-related communication and administrative requirements, ensures regulatory compliance of all approved and prospective suppliers, and supports the management of supplier interactions. His work helps ensure that supplier requirements are attended to and that technical projects have the support they need.</p>
                         </div>
                     </div>
                 </div>
